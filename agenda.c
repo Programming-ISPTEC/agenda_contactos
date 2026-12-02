@@ -1,4 +1,7 @@
 #include <stdlib.h>
+#include <ctype.h>
+#include <string.h>
+#include <stdio.h>
 #include "agenda.h"
 
 typedef struct no {
@@ -11,9 +14,62 @@ struct agenda {
     int tamanho;
 };
 
+/* Compara dois nomes.
+@return 
+< 0 se a for menor que b
+= 0 se forem iguais
+> 0 se a for maior que b
+*/
+static int comparar_nomes(const char *a, const char *b){
+    while(*a && *b){
+        int ca = tolower((unsigned char)*a);
+        int cb = tolower((unsigned char)*b);
+        if(ca != cb){
+            printf("Saiu");
+            return ca - cb;
+        }
+        a++;
+        b++;
+    }
+    printf("Saiu2");
+    return (tolower(*a) - tolower(*b));
+}
+
 Agenda agenda_criar(void){}
 
-Agenda agenda_inserir(Agenda a, char *nome, char *numero, char *email){}
+int agenda_inserir(Agenda a, char *nome, char *numero, char *email){
+    if(a == NULL || nome == NULL || nome[0] == '\0')
+        return AGENDA_INVALIDO;
+
+    No *anterior = NULL;
+    No *atual = a->inicio;
+    
+    while(atual != NULL && comparar_nomes(atual->dados.nome, nome) < 0){
+        anterior = atual;
+        atual = atual->prox;
+    }
+
+    if(atual != NULL && comparar_nomes(atual->dados.nome, nome) == 0){
+        return AGENDA_REPETIDO;
+    }
+
+    No *novo = malloc(sizeof(struct no));
+    if (novo == NULL)
+        return AGENDA_SEM_MEMORIA;
+
+    strcpy(novo->dados.nome, nome);
+    strcpy(novo->dados.numero, numero);
+    strcpy(novo->dados.email, email);
+
+    novo->prox = atual;
+    if(anterior == NULL)
+        a->inicio = novo;
+    else
+        anterior->prox = novo;
+
+    a->tamanho++;
+    return AGENDA_OK;
+}
 
 const Contacto *agenda_pesquisar(Agenda a, char *nome){}
 
@@ -22,7 +78,7 @@ Agenda agenda_remover(Agenda a, char *nome){}
 void agenda_listar(Agenda a){}
 
 int agenda_tamanho(Agenda a){
-    return a->tamanho;
+    return a ? a->tamanho: 0;
 }
 
 void agenda_libertar(Agenda *a){}
