@@ -11,6 +11,27 @@ typedef struct {
     char email[TAM_EMAIL];
 } Contacto;
 
-typedef struct agenda Agenda;
+typedef struct agenda *Agenda;
+
+/* Cria uma agenda vazia. Devolve NULL se não houver memória. */
+Agenda agenda_criar(void);
+
+/* Insere mantendo a ordem por nome. Recusa nomes repetidos. */
+Agenda agenda_inserir(Agenda a, char *nome, char *telefone,  char *email);
+
+/* Devolve ponteiro (só de leitura) para o contacto, ou NULL. */
+const Contacto *agenda_pesquisar(Agenda a, char *nome);
+
+/* Remove o contacto com esse nome e liberta o nó. */
+Agenda agenda_remover(Agenda a, char *nome);
+
+/* Imprime todos os contactos, por ordem alfabética. */
+void agenda_listar(Agenda a);
+
+/* Número de contactos. */
+int agenda_tamanho(Agenda a);
+
+/* Liberta TODOS os nós e a própria agenda; põe *a a NULL. */
+void agenda_libertar(Agenda *a);
 
 #endif
