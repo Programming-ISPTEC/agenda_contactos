@@ -1,6 +1,8 @@
 #include <stdio.h>
+#include <string.h>
 #include "agenda.h"
 #include "utils.h"
+
 
 
 void ler_linha(char *texto, char *variavel, int tamanho_variavel) {
@@ -38,7 +40,6 @@ int main(){
         case 1:
 
              if (a) {
-
                 printf("Já existe uma agenda. Apague primeiro.\n");
                 break;
             }
@@ -102,7 +103,7 @@ int main(){
 
                 a = agenda_remover(a, nome);
             }
-            else printf("Não existe uma agenda!");
+            else printf("\nNão existe uma agenda!");
 
             break;
 
@@ -115,7 +116,7 @@ int main(){
             break;
         
         default:
-            printf("Escolha uma opção válida existente no menu");
+            printf("Escolha uma opção válida existente no menu\n");
             break;
         }
     } while(op != 0);
