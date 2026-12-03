@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "implementacao.h"
+#include "agenda.h"
 
 int main(){
     Agenda a = NULL;
@@ -18,12 +18,21 @@ int main(){
     agenda_listar(a);
 
     //pesquisar contacto
-    a = agenda_pesquisar(a, "Avelino");
+    const Contacto *c = agenda_pesquisar(a, "Avelino");
+    if (c != NULL) {
+        printf("Encontrado: %s\n", c->nome);
+    } else {
+        printf("Não encontrado.\n");
+    }
 
     //remover contacto
-    a = agenda_remover(a, "Avelino");
+    if (agenda_remover(a, "Avelino") == AGENDA_OK) {
+    printf("Removido com sucesso.\n");
+    } else {
+    printf("Contacto não encontrado.\n");
+    }
 
    //Apagar ou libertar agenda
-   agenda_libertar(a);
+   agenda_libertar(Agenda *a);
 
 }

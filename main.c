@@ -1,5 +1,16 @@
 #include <stdio.h>
-#include "implementaçao.h"
+#include "agenda.h"
+#include "utils.h"
+
+
+void ler_linha(char *texto, char *variavel, int tamanho_variavel) {
+    printf("%s", texto);
+    if (!fgets(variavel, tamanho_variavel, stdin)) {
+        variavel[0] = '\0';
+        return;
+    }
+    variavel[strcspn(variavel, "\n")] = '\0';
+}
 
 
 int main(){
@@ -18,11 +29,19 @@ int main(){
         printf("5 - Remover contacto (Por nome)\n");
         printf("6 - Apagar agenda\n");
 
+        printf("\nDigite zero(0) para sair\n");
         printf("Digite o numero de acordo a operação que deseja: ");
         scanf("%d",&op);
 
+
         switch (op){
         case 1:
+
+             if (a) {
+
+                printf("Já existe uma agenda. Apague primeiro.\n");
+                break;
+            }
             a = agenda_criar();
 
             if(a){
@@ -34,12 +53,12 @@ int main(){
     
         case 2:
 
-            printf("\nDigite o nome: ");
-            scanf("%s",nome)
-            printf("\nDigite o email: ");
-            scanf("%s",email);
-            printf("\nDigite o numero de telefone: ");
-            scanf("%s",numero);
+            ler_linha("\nDigite o nome: ",nome,sizeof nome);
+            fgets("%s",nome);
+            ler_linha("\nDigite o email: ",email,sizeof email);
+            fgets("%s",email);
+            ler_linha("\nDigite o numero de telefone: ",numero, sizeof numero);
+            fgets("%s",numero);
             
             if(a){
                 a = agenda_inserir( a, nome, numero, email);
@@ -54,7 +73,13 @@ int main(){
                 printf("\nDigite o nome do contacto que procura: ");
                 scanf("%s",nome);
                 
-                a = agenda_pesquisar(a, nome);
+                Contacto *c = agenda_pesquisar(a, nome);
+
+                if(c){
+                    printf("Encontrado: %s\n", c->nome);
+                } else {
+                    printf("Esse contacto não existe");
+                }
             } 
             else printf("Não existe uma agenda!");
 
@@ -79,19 +104,21 @@ int main(){
             }
             else printf("Não existe uma agenda!");
 
+            break;
+
         case 6:
             
-            if(*a){
-                agenda_libertar(*a);
+            if (a) {
+                agenda_libertar(a);
+                a = NULL;
             }
-            else printf("Não existe uma agenda!");
-
             break;
         
         default:
             printf("Escolha uma opção válida existente no menu");
             break;
         }
-    }
+    } while(op != 0);
+
     return 0;
 }
