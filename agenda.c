@@ -25,13 +25,11 @@ static int comparar_nomes(const char *a, const char *b){
         int ca = tolower((unsigned char)*a);
         int cb = tolower((unsigned char)*b);
         if(ca != cb){
-            printf("Saiu");
             return ca - cb;
         }
         a++;
         b++;
     }
-    printf("Saiu2");
     return (tolower(*a) - tolower(*b));
 }
 
