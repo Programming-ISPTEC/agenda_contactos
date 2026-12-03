@@ -81,4 +81,18 @@ int agenda_tamanho(Agenda a){
     return a ? a->tamanho: 0;
 }
 
-void agenda_libertar(Agenda *a){}
+void agenda_libertar(Agenda *a)
+{
+    if (a == NULL || *a == NULL)
+        return;
+
+    No *p = (*a)->inicio;
+    while (p != NULL)
+    {
+        No *seguinte = p->prox;
+        free(p);
+        p = seguinte;
+    }
+    free(*a);
+    *a = NULL;
+}
