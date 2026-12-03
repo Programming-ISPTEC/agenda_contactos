@@ -17,7 +17,7 @@ Agenda agenda_inserir(Agenda a, char *nome, char *numero, char *email){}
 
 const Contacto *agenda_pesquisar(Agenda a, char *nome){}
 
-Agenda agenda_remover(Agenda a, char *nome){}
+int agenda_remover(Agenda a, char *nome){}
 
 void agenda_listar(Agenda a){}
 

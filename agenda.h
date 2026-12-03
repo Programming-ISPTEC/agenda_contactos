@@ -23,7 +23,7 @@ Agenda agenda_inserir(Agenda a, char *nome, char *telefone,  char *email);
 const Contacto *agenda_pesquisar(Agenda a, char *nome);
 
 /* Remove o contacto com esse nome e liberta o nó. */
-Agenda agenda_remover(Agenda a, char *nome);
+int agenda_remover(Agenda a, char *nome);
 
 /* Imprime todos os contactos, por ordem alfabética. */
 void agenda_listar(Agenda a);
