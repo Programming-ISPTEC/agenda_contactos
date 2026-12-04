@@ -1,1 +1,23 @@
-agenda
+*.exe
+tempCodeRunnerFile.c
+# Executáveis do Windows e Linux/macOS
+*.exe
+*.out
+*.app
+programa
+teste.c
+
+# Ficheiros compilados / objetos intermediários
+*.o
+*.obj
+*.gch
+
+# Configurações locais de IDE / Editor
+.vscode/
+.idea/
+
+# Ficheiros temporários e do sistema
+*.tmp
+*.log
+Thumbs.db
+Desktop.ini
