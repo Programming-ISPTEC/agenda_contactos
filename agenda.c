@@ -33,7 +33,16 @@ static int comparar_nomes(const char *a, const char *b){
     return (tolower(*a) - tolower(*b));
 }
 
-Agenda agenda_criar(void){}
+Agenda agenda_criar(void){
+    Agenda novaAgenda = malloc(sizeof(struct agenda));
+
+    if(novaAgenda == NULL) return NULL;
+
+    novaAgenda->inicio = NULL;
+    novaAgenda->tamanho = 0;
+
+    return novaAgenda;
+}
 
 int agenda_inserir(Agenda a, char *nome, char *numero, char *email){
     if(a == NULL || nome == NULL || nome[0] == '\0')
@@ -123,7 +132,23 @@ int agenda_remover(Agenda a, char *nome) {
     return AGENDA_OK;
 }
 
-void agenda_listar(Agenda a){}
+
+void agenda_listar(Agenda a){
+    int n=1;
+    if(a){
+        if(a->inicio == NULL) {
+            printf("Agenda vazia!");
+            return;
+        }
+        for(No *p=a->inicio;p;p=p->prox){
+            printf("Contacto %d:\n", n);
+            printf("Nome - %s\n", p->dados.nome);
+            printf("Email - %s\n", p->dados.email);
+            printf("Número - %s\n", p->dados.numero);
+            n++;
+        }
+    }
+}
 
 int agenda_tamanho(Agenda a){
     return a ? a->tamanho: 0;
