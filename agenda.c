@@ -33,7 +33,16 @@ static int comparar_nomes(const char *a, const char *b){
     return (tolower(*a) - tolower(*b));
 }
 
-Agenda agenda_criar(void){}
+Agenda agenda_criar(void){
+    Agenda novaAgenda = (Agenda)malloc(sizeof(struct agenda));
+
+    if(novaAgenda == NULL) return NULL;
+
+    novaAgenda->inicio = NULL;
+    novaAgenda->tamanho = 0;
+
+    return novaAgenda;
+}
 
 int agenda_inserir(Agenda a, char *nome, char *numero, char *email){
     if(a == NULL || nome == NULL || nome[0] == '\0')
@@ -69,11 +78,71 @@ int agenda_inserir(Agenda a, char *nome, char *numero, char *email){
     return AGENDA_OK;
 }
 
-const Contacto *agenda_pesquisar(Agenda a, char *nome){}
+const Contacto *agenda_pesquisar(Agenda a, char *nome){
+    if (a == NULL || nome == NULL) {
+        return NULL;
+    }
 
-int agenda_remover(Agenda a, char *nome){}
+    No *atual = a->inicio;
 
-void agenda_listar(Agenda a){}
+    while (atual != NULL) {
+        int comp = comparar_nomes(atual->dados.nome, nome);
+
+        if (comp == 0) {
+            return &(atual->dados);
+        }
+        atual = atual->prox;
+    }
+
+    return NULL;
+}
+
+int agenda_remover(Agenda a, char *nome){
+    if (a == NULL || nome == NULL || nome[0] == '\0') {
+        return AGENDA_INVALIDO;
+    }
+
+    if (a->inicio == NULL) {
+        return AGENDA_NAO_ENCONTRADO;
+    }
+
+    No *ant = NULL;
+    No *atual = a->inicio;
+
+    while (atual != NULL && comparar_nomes(atual->dados.nome, nome) != 0) {
+        if (comparar_nomes(atual->dados.nome, nome) > 0) {
+            return AGENDA_NAO_ENCONTRADO;
+        }
+        ant = atual;
+        atual = atual->prox;
+    }
+
+    if (atual == NULL) {
+        return AGENDA_NAO_ENCONTRADO;
+    }
+
+    if (ant == NULL) {
+        a->inicio = atual->prox;
+    } else {
+        ant->prox = atual->prox;
+    }
+    free(atual);
+    a->tamanho--;
+
+    return AGENDA_OK;
+}
+
+void agenda_listar(Agenda a){
+    int n=1;
+    if(a){
+        if(a->inicio == NULL) printf("Agenda vazia!");
+        for(No *p=a->inicio;p;p=p->prox){
+            printf("Contacto %d:\nNome - %s\nEmail - %s\nTelefone - %s\n",n,p->dados.nome,p->dados.email,p->dados.numero);
+            n++;
+        }
+    }
+    return;
+}
 
 int agenda_tamanho(Agenda a){
     return a ? a->tamanho: 0;
@@ -93,24 +162,4 @@ void agenda_libertar(Agenda *a)
     }
     free(*a);
     *a = NULL;
-}
-
-Agenda agenda_criar(void){
-    Agenda novaAgenda = (Agenda)malloc(sizeof(struct agenda));
-
-    if(novaAgenda == NULL) return NULL;
-
-    return novaAgenda;
-}
-
-void agenda_listar(Agenda a){
-    int n=1;
-    if(a){
-        if(a->inicio == NULL) printf("Agenda vazia!");
-        for(No *p=a->inicio;p;p=p->prox){
-            printf("Contacto %d:\nNome - %s\nEmail - %s\nTelefone - %s\n",n,p->dados->nome,p->dados->email,p->dados->numero);
-            n++;
-        }
-    }
-    return;
 }
