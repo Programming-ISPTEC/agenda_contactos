@@ -1,119 +1,59 @@
 #include <stdio.h>
+#include <string.h>
 #include "agenda.h"
-#include "utils.h"
 
-int main(){
-    Agenda a = NULL;
-    int verf;;
+static int falhas = 0;
+#define VERIFICA(cond, desc) do { \
+        if (cond) printf("  [OK]    %s\n", desc); \
+        else { printf("  [FALHA] %s\n", desc); falhas++;} } while (0)
 
+int main(void)
+{
+    Agenda a = agenda_criar();
+    VERIFICA(a != NULL, "criar agenda");
+    VERIFICA(agenda_tamanho(a) == 0, "agenda nova está vazia");
 
-    printf("\n==Remover com sem lista==\n");
-    verf = agenda_remover(a, "Tito");
-    r_remover(verf);
-
-    agenda_listar(a); //Listar contactos
-    
-    //criar agenda
-    printf("\n==Criar agenda==\n");
-    a = agenda_criar();
-    if(a == NULL) printf("Erro ao criar agenda.");
-    else printf("Agenda criada com sucesso!\n");
-
-    //inserir contacto
-    printf("\n==Inserir na agenda vazia==\n");
-    verf = agenda_inserir(a, "Avelino", "940586012", "avelinojoao21@gmail.com");
-    resumo(verf);
-
-    agenda_listar(a); //Listar contactos
-    printf("\n");
-    
-    //inserir um novo contacto no inicio (De acordo o alfabeto)
-    printf("\n==Inserir no inicio==\n");
-    verf = agenda_inserir(a, "Antonio", "912215068", "antoniopedrooo@gmail.com");
-    resumo(verf);
-
-    agenda_listar(a); //Listar contactos
-    printf("\n");
-
-    //Inserir um novo contacto no fim da agenda (De acordo ordem do alfabeto)
-    printf("\n==Inserir no fim==\n");
-    verf = agenda_inserir(a, "Tito", "930967180", "engenheirotito100@gmail.com");
-    resumo(verf);
-
-    agenda_listar(a); //Listar contactos
-    printf("\n");
-
-    //Inserir no Meio, entre dois nomes já existentes
-    printf("\n==Inserir no meio==\n");
-    verf = agenda_inserir(a, "Jose", "923417026", "capewajose2026@gmail.com"); 
-    resumo(verf);
-        
-    agenda_listar(a); //Listar contactos
-    printf("\n");
-
-    printf("\n==Inserir um duplicado==\n");
-    verf = agenda_inserir(a, "Avelino", "940586012", "avelinojoao21@gmail.com"); 
-    resumo(verf);
-
-    agenda_listar(a); //Listar contactos
-    printf("\n");
-
-    verf = agenda_inserir(a, "Bernardo", "972601123", "bernardoeng01@gmail.com"); 
-    resumo(verf);
-
-    agenda_listar(a); //Listar contactos
-    printf("\n");
-
-    /*Todas as formas de inserção apresentaram 
-    resultados positivos, pode testar 
-    compilando e executando
-    */
-    printf("\n==Pesquisar contacto existente==\n");
-    const Contacto *c = agenda_pesquisar(a, "Avelino");
-    if (c != NULL) {
-        printf("Encontrado: %s\n", c->nome);
-    } else {
-        printf("Não encontrado.\n");
-    }
-
-    printf("\n");
-
-    printf("\n==Pesquisar contacto não existente==\n");
-    const Contacto *cont = agenda_pesquisar(a, "Jorge");
-    if (cont != NULL) {
-        printf("Encontrado: %s\n", cont->nome);
-    } else {
-        printf("Não encontrado.\n");
-    }
-
-    printf("\n");
-
-    //remover contacto
-    printf("\n==Remover o primeiro==\n");
-    verf = agenda_remover(a, "Antonio");
-    r_remover(verf);
-
-    agenda_listar(a); //Listar contactos
-
-    printf("\n==Remover o ultimo==\n");
-    verf = agenda_remover(a, "Tito");
-    r_remover(verf);
-    
-    agenda_listar(a); //Listar contactos
-    printf("\n");
-
-    printf("\n==Remover o do meio==\n");
-    verf = agenda_remover(a, "Bernardo");
-    r_remover(verf);
-
-    agenda_listar(a); //Listar contactos
-    
-    //Apagar ou libertar agenda
-    agenda_libertar(&a);
-
-    if(agenda_libertar) printf("Apagada com sucesso!");
-    else printf("Erro ao limpar agenda");
-    
-     //Listar contactos para verificar se apagou/libertou
+    printf("\n-- Inserção ordenada --\n");
+    VERIFICA(agenda_inserir(a, "Maria", "923111111", "maria@mail.com") == AGENDA_OK, "inserir Maria (lista vazia)");
+    VERIFICA(agenda_inserir(a, "Carlos", "923222222", "carlos@mail.com") == AGENDA_OK, "inserir Carlos (antes -> cabeça)");
+    VERIFICA(agenda_inserir(a, "Zeca", "923333333", "zeca@mail.com") == AGENDA_OK, "inserir Zeca (fim)");
+    VERIFICA(agenda_inserir(a, "Joana", "923444444", "joana@mail.com") == AGENDA_OK, "inserir Joana (meio)");
+    VERIFICA(agenda_tamanho(a) == 4, "tamanho = 4");
     agenda_listar(a);
+
+    printf("\n-- Nomes repetidos --\n");
+    VERIFICA(agenda_inserir(a, "Maria", "999", "x") == AGENDA_REPETIDO, "recusa Maria repetida");
+    VERIFICA(agenda_inserir(a, "maria", "999", "x") == AGENDA_REPETIDO, "recusa 'maria' (maiúsc./minúsc.)");
+    VERIFICA(agenda_tamanho(a) == 4, "tamanho continua 4");
+
+    printf("\n-- Argumentos inválidos --\n");
+    VERIFICA(agenda_inserir(a, "", "1", "2") == AGENDA_INVALIDO, "recusa nome vazio");
+    VERIFICA(agenda_inserir(NULL, "A", "1", "2") == AGENDA_INVALIDO, "recusa agenda NULL");
+
+    printf("\n-- Pesquisa --\n");
+    const Contacto *c = agenda_pesquisar(a, "Joana");
+    VERIFICA(c != NULL && strcmp(c->telefone, "923444444") == 0, "encontra Joana e o telefone");
+    VERIFICA(agenda_pesquisar(a, "joana") != NULL, "pesquisa ignora maiúsculas");
+    VERIFICA(agenda_pesquisar(a, "Inexistente") == NULL, "não encontra nome inexistente");
+
+    printf("\n-- Remoção --\n");
+    VERIFICA(agenda_remover(a, "Carlos") == AGENDA_OK, "remover Carlos (cabeça)");
+    VERIFICA(agenda_remover(a, "Zeca") == AGENDA_OK, "remover Zeca (fim)");
+    VERIFICA(agenda_remover(a, "Joana") == AGENDA_OK, "remover Joana (meio)");
+    VERIFICA(agenda_remover(a, "Joana") == AGENDA_NAO_ENCONTRADO, "remover Joana outra vez falha");
+    VERIFICA(agenda_tamanho(a) == 1, "tamanho = 1");
+    agenda_listar(a);
+
+    VERIFICA(agenda_remover(a, "Maria") == AGENDA_OK, "remover o último (fica vazia)");
+    VERIFICA(agenda_tamanho(a) == 0, "agenda vazia outra vez");
+    agenda_listar(a);
+
+    printf("\n-- Libertar --\n");
+    agenda_inserir(a, "Ana", "1", "a@a");
+    agenda_inserir(a, "Bruno", "2", "b@b");
+    agenda_libertar(&a);
+    VERIFICA(a == NULL, "ponteiro fica NULL após libertar");
+
+    printf("\n%s (%d falha(s))\n", falhas ? "TESTES FALHARAM" : "TODOS OS TESTES PASSARAM", falhas);
+    return falhas != 0;
 }

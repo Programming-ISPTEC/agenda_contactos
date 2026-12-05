@@ -1,6 +1,18 @@
 #include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
 #include "agenda.h"
-#include "utils.h"
+
+static void ler_linha(char *texto, char *variavel, int tamanho_variavel)
+{
+    printf("%s", texto);
+    if (!fgets(variavel, tamanho_variavel, stdin))
+    {
+        variavel[0] = '\0';
+        return;
+    }
+    variavel[strcspn(variavel, "\n")] = '\0';
+}
 
 int main()
 {
@@ -18,7 +30,7 @@ int main()
     do
     {
 
-        printf("\n===Escolha uma operação para uma operação que deseje fazer===\n");
+        printf("\n===== AGENDA DE CONTACTOS (%d) =====\n", agenda_tamanho(a));
         printf("1 - Inserir\n");
         printf("2 - Pesquisar por nome\n");
         printf("3 - Listar contactos\n");
@@ -60,13 +72,13 @@ int main()
             break;
         }
         case 3:
+            agenda_listar(a);
+            break;
+        case 4:
             ler_linha("Nome a remover: ", nome, sizeof(nome));
             printf(agenda_remover(a, nome) == AGENDA_OK
                        ? "Contacto removido.\n"
                        : "Contacto não encontrado.\n");
-            break;
-        case 4:
-            agenda_listar(a);
             break;
         case 0:
             break;

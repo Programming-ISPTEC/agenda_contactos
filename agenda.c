@@ -132,22 +132,19 @@ int agenda_remover(Agenda a, char *nome) {
     return AGENDA_OK;
 }
 
-
-void agenda_listar(Agenda a){
-    int n=1;
-    if(a){
-        if(a->inicio == NULL) {
-            printf("Agenda vazia!");
-            return;
-        }
-        for(No *p=a->inicio;p;p=p->prox){
-            printf("Contacto %d:\n", n);
-            printf("Nome - %s\n", p->dados.nome);
-            printf("Email - %s\n", p->dados.email);
-            printf("Telefone - %s\n", p->dados.telefone);
-            n++;
-        }
+void agenda_listar(const Agenda a)
+{
+    if (a == NULL || a->inicio == NULL)
+    {
+        printf("  (agenda vazia)\n");
+        return;
     }
+    printf("  %-30s %-15s %s\n", "Nome", "Telefone", "Email");
+    printf("  %-30s %-15s %s\n", "------------------------------",
+           "---------------", "--------------------");
+    for (No *p = a->inicio; p != NULL; p = p->prox)
+        printf("  %-30s %-15s %s\n",
+               p->dados.nome, p->dados.telefone, p->dados.email);
 }
 
 int agenda_tamanho(Agenda a){
