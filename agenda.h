@@ -1,3 +1,19 @@
+/*
+ * ============================================================
+ *  Estrutura de Dados I — 2026/27, 1.º semestre
+ *  Docente: Sílvia António
+ *
+ *  1.º Trabalho Prático — Variante B: Agenda de Contactos
+ *  Turma: EINF3_T3          Grupo: 8
+ *
+ *  Elementos do grupo:
+ *    - José Capewa        Nº de matrícula: 20254421
+ *    - Tito Capewando     Nº de matrícula: 20250236
+ *    - Avelino da Silva   Nº de matrícula: 20253871
+ *
+ * ============================================================
+ */
+
 #ifndef AGENDA_H
 #define AGENDA_H
 
