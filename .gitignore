@@ -5,7 +5,6 @@ tempCodeRunnerFile.c
 *.out
 *.app
 programa
-teste.c
 
 # Ficheiros compilados / objetos intermediários
 *.o
