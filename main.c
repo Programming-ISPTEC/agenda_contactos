@@ -24,6 +24,8 @@ int main(){
         while ((ch = getchar()) != '\n' && ch != EOF);
 
         switch (op){
+        case 0:
+            break;
         case 1:
 
             ler_linha("Digite o nome: ",nome, sizeof(nome));
