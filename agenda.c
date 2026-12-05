@@ -44,7 +44,7 @@ Agenda agenda_criar(void){
     return novaAgenda;
 }
 
-int agenda_inserir(Agenda a, char *nome, char *numero, char *email){
+int agenda_inserir(Agenda a, char *nome, char *telefone, char *email){
     if(a == NULL || nome == NULL || nome[0] == '\0')
         return AGENDA_INVALIDO;
 
@@ -65,7 +65,7 @@ int agenda_inserir(Agenda a, char *nome, char *numero, char *email){
         return AGENDA_SEM_MEMORIA;
 
     strcpy(novo->dados.nome, nome);
-    strcpy(novo->dados.numero, numero);
+    strcpy(novo->dados.telefone, telefone);
     strcpy(novo->dados.email, email);
 
     novo->prox = atual;
@@ -144,7 +144,7 @@ void agenda_listar(Agenda a){
             printf("Contacto %d:\n", n);
             printf("Nome - %s\n", p->dados.nome);
             printf("Email - %s\n", p->dados.email);
-            printf("Número - %s\n", p->dados.numero);
+            printf("Telefone - %s\n", p->dados.telefone);
             n++;
         }
     }

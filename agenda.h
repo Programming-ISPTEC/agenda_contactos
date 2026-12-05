@@ -2,7 +2,7 @@
 #define AGENDA_H
 
 #define TAM_NOME 100
-#define TAM_NUM 20
+#define TAM_TELEFONE 20
 #define TAM_EMAIL 50
 
 /* Códigos de retorno */
@@ -12,9 +12,10 @@
 #define AGENDA_SEM_MEMORIA -3
 #define AGENDA_INVALIDO -4 /* argumento NULL ou nome vazio */
 
-typedef struct {
+typedef struct
+{
     char nome[TAM_NOME];
-    char numero[TAM_NUM];
+    char telefone[TAM_TELEFONE];
     char email[TAM_EMAIL];
 } Contacto;
 
@@ -24,7 +25,7 @@ typedef struct agenda *Agenda;
 Agenda agenda_criar(void);
 
 /* Insere mantendo a ordem por nome. Recusa nomes repetidos. */
-int agenda_inserir(Agenda a, char *nome, char *telefone,  char *email);
+int agenda_inserir(Agenda a, char *nome, char *telefone, char *email);
 
 /* Devolve ponteiro (só de leitura) para o contacto, ou NULL. */
 const Contacto *agenda_pesquisar(Agenda a, char *nome);
